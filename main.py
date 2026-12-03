@@ -17,7 +17,7 @@ def main():
     assert "\n" not in ENTRY and "\r" not in ENTRY, "ENTRY must contain no newline or carriage return"
     assert len(ENTRY) <= 140, "ENTRY must be at most 140 characters"
     assert "  " not in ENTRY, "ENTRY must contain no double spaces"
-    assert len(ENTRY.encode("utf-8")) == 123, "ENTRY must encode to exactly 123 UTF-8 bytes"
+    assert len(ENTRY.encode("utf-8")) == 123, f"ENTRY must encode to exactly 123 UTF-8 bytes (got {len(ENTRY.encode('utf-8'))}; the em-dash counts as 3 bytes, not 1)"
 
     output_path = "/output/entry.txt"
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
